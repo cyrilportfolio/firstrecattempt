@@ -1,0 +1,96 @@
+
+// Bank Reconciliation Database Schema
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/the_banc_rec_app/app/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model BankTransaction {
+  id          String   @id @default(cuid())
+  externalId  String?  @unique
+  date        DateTime
+  description String
+  amount      Float
+  reference   String
+  balance     Float?
+  sessionId   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relationships
+  matches ReconciliationMatch[] @relation("BankTransactionMatches")
+
+  @@map("bank_transactions")
+}
+
+model LedgerTransaction {
+  id          String   @id @default(cuid())
+  externalId  String?  @unique
+  date        DateTime
+  description String
+  amount      Float
+  reference   String
+  account     String
+  type        String   // DEBIT or CREDIT
+  sessionId   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relationships
+  matches ReconciliationMatch[] @relation("LedgerTransactionMatches")
+
+  @@map("ledger_transactions")
+}
+
+model ReconciliationMatch {
+  id                   String   @id @default(cuid())
+  bankTransactionId    String
+  ledgerTransactionId  String
+  matchType           String   // AUTO, MANUAL, SUGGESTED
+  confidenceScore     Float    // 0-1 confidence level
+  amountDifference    Float?   // Difference in amounts
+  dateDifference      Int?     // Difference in days
+  status              String   // MATCHED, DISPUTED, CONFIRMED
+  sessionId           String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // Relationships
+  bankTransaction  BankTransaction  @relation("BankTransactionMatches", fields: [bankTransactionId], references: [id], onDelete: Cascade)
+  ledgerTransaction LedgerTransaction @relation("LedgerTransactionMatches", fields: [ledgerTransactionId], references: [id], onDelete: Cascade)
+
+  @@unique([bankTransactionId, ledgerTransactionId])
+  @@map("reconciliation_matches")
+}
+
+model ReconciliationSession {
+  id                String   @id @default(cuid())
+  name              String
+  description       String?
+  bankFileName      String?
+  ledgerFileName    String?
+  totalBankRecords  Int      @default(0)
+  totalLedgerRecords Int     @default(0)
+  matchedRecords    Int      @default(0)
+  status            String   @default("IN_PROGRESS") // IN_PROGRESS, COMPLETED, EXPORTED
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("reconciliation_sessions")
+}
+
+model ReconciliationReport {
+  id               String   @id @default(cuid())
+  sessionId        String
+  reportType       String   // SUMMARY, DETAILED, EXCEPTIONS
+  data             String   // JSON data
+  generatedAt      DateTime @default(now())
+
+  @@map("reconciliation_reports")
+}

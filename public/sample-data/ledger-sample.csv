@@ -1,0 +1,41 @@
+ID,Date,Description,Amount,Reference,Account,Type
+LED_001,2024-01-01,"Accounting Software",100.15,REF1015,"Salary Expenses",DEBIT
+LED_002,2024-01-04,"Salary Payment - John Doe",4200.42,REF1020,"Bank Account - Main",CREDIT
+LED_005,2024-01-05,"Accounting Software",106.65,REF1035,"Office Expenses",DEBIT
+LED_047,2024-01-05,"Payroll Processing",623.56,UNREF2006,"Bank Account - Main",CREDIT
+LED_006,2024-01-06,"Telecommunication Services",90.95,REF1008,"Accounts Receivable",DEBIT
+LED_003,2024-01-07,"Website Hosting",20.59,REF1016,"Salary Expenses",DEBIT
+LED_007,2024-01-07,"Marketing Campaign - Google",376.16,REF1030,"Revenue - Services",DEBIT
+LED_008,2024-01-07,"Marketing Campaign - Google",445.07,REF1010,"Marketing Expenses",DEBIT
+LED_009,2024-01-10,"Utilities - Water & Gas",96.76,REF1038,"Accounts Payable",DEBIT
+LED_015,2024-01-10,"Consulting Fee - Expert Co",3202.28,REF1031,"Bank Account - Main",CREDIT
+LED_010,2024-01-11,"Bank Transfer - Supplier",854.42,REF1005,"Office Expenses",DEBIT
+LED_011,2024-01-11,"Insurance Premium",175.35,REF1007,"Marketing Expenses",DEBIT
+LED_012,2024-01-12,"Legal Services - Law Firm",745.44,REF1014,"Utilities Expenses",DEBIT
+LED_013,2024-01-12,"Electricity Bill - January",40.51,REF1022,"Professional Services",DEBIT
+LED_014,2024-01-12,"Office Supplies - Staples",137.8,REF1029,"Salary Expenses",DEBIT
+LED_016,2024-01-13,"Office Supplies - Staples",156.88,REF1009,"Office Expenses",DEBIT
+LED_018,2024-01-14,"Travel Expenses",418.38,REF1033,"Equipment Assets",DEBIT
+LED_019,2024-01-15,"Salary Payment - John Doe",3504.69,REF1000,"Accounts Receivable",CREDIT
+LED_020,2024-01-16,"ATM Withdrawal",200.61,REF1006,"Professional Services",DEBIT
+LED_023,2024-01-17,"Travel Expenses",347.39,REF1013,"Marketing Expenses",DEBIT
+LED_024,2024-01-18,"Professional Development",178.43,REF1037,"Salary Expenses",DEBIT
+LED_043,2024-01-18,"Interest Income",512.2,UNREF2002,"Bank Account - Main",CREDIT
+LED_025,2024-01-20,"Software License - Adobe",301.34,REF1003,"Office Expenses",DEBIT
+LED_027,2024-01-20,"Software License - Adobe",165.13,REF1023,"Bank Account - Main",DEBIT
+LED_028,2024-01-22,"Insurance Premium",221.24,REF1027,"Accounts Receivable",DEBIT
+LED_029,2024-01-22,"Client Payment - ABC Corp",6797.48,REF1024,"Office Expenses",CREDIT
+LED_031,2024-01-22,"Website Hosting",33.92,REF1036,"Accounts Receivable",DEBIT
+LED_044,2024-01-22,"Currency Exchange",184.01,UNREF2003,"Professional Services",CREDIT
+LED_030,2024-01-23,"Office Rent - Q1 2024",304.04,REF1021,"Salary Expenses",DEBIT
+LED_045,2024-01-24,"Returned Check Fee",261.09,UNREF2004,"Marketing Expenses",CREDIT
+LED_046,2024-01-24,"Wire Transfer Fee",103.31,UNREF2005,"Revenue - Services",DEBIT
+LED_033,2024-01-25,"ATM Withdrawal",100.31,REF1026,"Professional Services",DEBIT
+LED_041,2024-01-25,"Petty Cash Expense",195.26,UNREF2000,"Equipment Assets",DEBIT
+LED_048,2024-01-28,"Tax Payment",106.94,UNREF2007,"Utilities Expenses",DEBIT
+LED_042,2024-01-29,"Bank Fees",198.35,UNREF2001,"Salary Expenses",DEBIT
+LED_036,2024-01-30,"Legal Services - Law Firm",682.09,REF1034,"Bank Account - Main",DEBIT
+LED_037,2024-01-31,"Client Payment - ABC Corp",5201.98,REF1004,"Office Expenses",CREDIT
+LED_038,2024-01-31,"Equipment Purchase",1500.5,REF1012,"Professional Services",DEBIT
+LED_039,2024-01-31,"Bank Transfer - Supplier",920.91,REF1025,"Professional Services",DEBIT
+LED_040,2024-01-31,"Office Rent - Q1 2024",1204.4,REF1001,"Marketing Expenses",DEBIT
